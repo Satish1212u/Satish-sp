@@ -1,0 +1,6 @@
+{
+  "name": "For Saba, With Love — From Satish",
+  "description": "A handcrafted 3D romantic love letter and proposal experience created for Saba by Satish.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

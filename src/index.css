@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-velvet-950: #14080c;
+  --color-velvet-900: #1d0c12;
+  --color-velvet-800: #2b121b;
+  --color-crimson-700: #8f142a;
+  --color-crimson-600: #b21a35;
+  --color-crimson-500: #cf2644;
+  --color-rose-300: #f3b8c5;
+  --color-rose-200: #f8d4dc;
+  --color-ivory-100: #fbf4ec;
+  --color-ivory-200: #f3e6d7;
+  --color-ivory-300: #e5d1bc;
+  --color-gold-400: #dfb977;
+  --color-gold-300: #edd29f;
+  --color-gold-500: #c79a51;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #14080c;
+    color: #fbf4ec;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #dfb977;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+/* Tactile cotton parchment surface for the handcrafted love letter & envelope */
+.parchment-paper {
+  background-color: #fbf4ec;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 48%),
+    radial-gradient(circle at 84% 88%, rgba(229, 209, 188, 0.45) 0%, transparent 55%),
+    linear-gradient(160deg, #fcf7f1 0%, #f7ebdd 52%, #f1e1ce 100%);
+  color: #2b121b;
+}
+
+.parchment-envelope {
+  background-color: #f6e9da;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 252, 247, 0.72) 0%, transparent 65%),
+    linear-gradient(175deg, #f8eee2 0%, #eedbc7 100%);
+}
+
+/* Wax seal crimson specular finish */
+.wax-seal {
+  background: radial-gradient(circle at 32% 28%, #d92b49 0%, #a51630 52%, #6e0c1e 100%);
+  box-shadow:
+    0 8px 20px rgba(45, 5, 14, 0.42),
+    inset 0 2px 5px rgba(255, 195, 206, 0.38),
+    inset 0 -3px 6px rgba(58, 4, 15, 0.65);
+}
+
+/* Balanced headlines */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle caret for typewriter */
+@keyframes caret-blink {
+  0%, 48% {
+    opacity: 1;
+  }
+  52%, 100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  margin-left: 3px;
+  background-color: #a51630;
+  animation: caret-blink 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-caret {
+    animation: none;
+  }
+}
+
+/* Custom sleek scrollbars for letter & admin dashboard */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 8, 12, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(223, 185, 119, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 185, 119, 0.55);
+}
