@@ -6,6 +6,7 @@ import { EnvelopeScreen } from './components/EnvelopeScreen';
 import { RomanticLetterScreen } from './components/RomanticLetterScreen';
 import { ProposalStageOverlay } from './components/ProposalStageOverlay';
 import { YesCelebrationOverlay } from './components/YesCelebrationOverlay';
+import { TouchSparkCanvas } from './components/TouchSparkCanvas';
 import { AdminDashboard } from './components/AdminDashboard';
 import { romanticAudio } from './audio/romanticAudio';
 import { recordProposalInteraction } from './store/responseStore';
@@ -171,6 +172,9 @@ export default function App() {
         active={stage === 'celebration_yes'}
         burstKey={fireworkTrigger + (fireworkCoords?.seq ?? 0)}
       />
+
+      {/* Interactive Romantic Touch Sparks on tap, click, and finger glide */}
+      <TouchSparkCanvas />
 
       {/* Subtle warm radial candlelight glow & vignette for depth without blocking 3D roses */}
       <div
