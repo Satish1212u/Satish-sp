@@ -176,15 +176,15 @@ export default function App() {
       {/* Interactive Romantic Touch Sparks on tap, click, and finger glide */}
       <TouchSparkCanvas />
 
-      {/* Subtle warm radial candlelight glow & vignette for depth without blocking 3D roses */}
+      {/* Subtle warm radial candlelight glow without dimming outer Polaroid frames */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[1] transition-opacity duration-1000"
         style={{
           background:
             stage === 'celebration_yes'
-              ? 'radial-gradient(circle at 50% 34%, rgba(223, 185, 119, 0.14) 0%, rgba(178, 26, 53, 0.08) 38%, rgba(16, 6, 9, 0.72) 100%)'
-              : 'radial-gradient(circle at 50% 38%, rgba(223, 185, 119, 0.07) 0%, rgba(20, 8, 12, 0.36) 70%, rgba(16, 6, 9, 0.78) 100%)',
+              ? 'radial-gradient(circle at 50% 34%, rgba(223, 185, 119, 0.12) 0%, rgba(178, 26, 53, 0.05) 42%, rgba(16, 6, 9, 0.22) 100%)'
+              : 'radial-gradient(circle at 50% 38%, rgba(223, 185, 119, 0.06) 0%, rgba(20, 8, 12, 0.1) 68%, rgba(16, 6, 9, 0.24) 100%)',
         }}
       />
 

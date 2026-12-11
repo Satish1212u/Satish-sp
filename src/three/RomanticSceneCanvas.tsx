@@ -6,6 +6,7 @@ import { createProceduralTextures } from './proceduralTextures';
 import { createProceduralRose } from './createRose';
 import { createHeroHeartBouquet, createInfinitySculpture } from './createHeartAndInfinity';
 import { createCelebrationBouquet } from './createCelebrationBouquet';
+import { createPolaroidMemoriesSystem } from './createPolaroidMemories';
 import {
   createFallingPetalsSystem,
   createFloatingHeartsSystem,
@@ -403,6 +404,12 @@ export function RomanticSceneCanvas({
     scene.add(fireworks.points);
     launchBurstFnRef.current = fireworks.launchBurst;
 
+    // 6B. Floating 3D Polaroid Memory Frames gently drifting in romantic candlelight
+    const polaroidMemories = createPolaroidMemoriesSystem(
+      renderer.capabilities.getMaxAnisotropy(),
+    );
+    scene.add(polaroidMemories.group);
+
     // 7. Ambient Golden Atmospheric Stardust Field
     const dustCount = 160;
     const dustPos = new Float32Array(dustCount * 3);
@@ -549,9 +556,14 @@ export function RomanticSceneCanvas({
       }
       celebrationBouquet.update(elapsed, c.bouquetVis);
 
-      // Update Petals, Floating Hearts, Dust & Heart Fireworks
+      // Update Petals, Floating Hearts, Polaroid Memories, Dust & Heart Fireworks
       petals.update(delta, elapsed, c.petalIntensity);
       floatingHearts.update(delta, elapsed, c.heartFloatIntensity);
+      polaroidMemories.update(
+        elapsed,
+        stageRef.current === 'celebration_yes' ? 1.0 : 0.35,
+        (container.clientWidth || window.innerWidth) < 768,
+      );
       fireworks.update(delta, elapsed, stageRef.current === 'celebration_yes');
       dustPoints.rotation.y = elapsed * 0.028;
 
@@ -582,6 +594,7 @@ export function RomanticSceneCanvas({
       heroHeart.dispose();
       infinitySculpture.dispose();
       celebrationBouquet.dispose();
+      polaroidMemories.dispose();
       petals.dispose();
       floatingHearts.dispose();
       fireworks.dispose();
