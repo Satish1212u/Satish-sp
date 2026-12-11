@@ -25,6 +25,7 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fireworkTrigger, setFireworkTrigger] = useState(0);
   const [fireworkCoords, setFireworkCoords] = useState<{ x: number; y: number; seq: number } | null>(null);
+  const [keepsakeInView, setKeepsakeInView] = useState(false);
   const [showAdmin, setShowAdmin] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.location.hash === '#admin';
@@ -32,6 +33,20 @@ export default function App() {
 
   const isSanctuaryOpen = sanctuaryPhase !== 'closed';
   const showPolaroids = stage === 'envelope' && !envelopeOpening && !isSanctuaryOpen;
+
+  // Hide desktop floating gift box whenever the full Keepsake section is in view (zero duplicate text)
+  useEffect(() => {
+    const el = document.getElementById('for-my-favourite-cutie');
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setKeepsakeInView(entries[0]?.isIntersecting ?? false);
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Sync #admin URL hash
   useEffect(() => {
@@ -328,9 +343,9 @@ export default function App() {
         </main>
       </div>
 
-      {/* Floating Glowing Gift Box Surprise Trigger (immediately discoverable without blocking content) */}
+      {/* Desktop-only Floating Glowing Gift Box (auto-hides when full Keepsake section is visible) */}
       <AnimatePresence>
-        {!isSanctuaryOpen && !showAdmin && (
+        {!isSanctuaryOpen && !showAdmin && !keepsakeInView && (
           <GlowingGiftBox variant="floating" onOpen={handleOpenCutieSurprise} />
         )}
       </AnimatePresence>

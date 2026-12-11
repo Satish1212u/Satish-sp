@@ -234,24 +234,24 @@ export function GlowingGiftBox({ onOpen, variant = 'section' }: GlowingGiftBoxPr
         initial={{ opacity: 0, y: 18, scale: 0.92 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 14, scale: 0.92 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed bottom-4 right-4 z-30 sm:bottom-6 sm:right-6"
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed bottom-6 right-6 z-30 hidden lg:block"
       >
         <button
           type="button"
           onClick={handleClick}
           disabled={isUnwrapping}
           aria-label="Open A little surprise for you, cutie"
-          className="group relative flex cursor-pointer items-center gap-3 rounded-2xl border border-[#dfb977]/48 bg-[#1a0a10]/92 px-3.5 py-2.5 text-left shadow-[0_18px_46px_rgba(0,0,0,0.68)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#edd29f]/80 hover:bg-[#240d16]/95 active:scale-[0.98]"
+          className="luxury-burgundy-glass group relative flex cursor-pointer items-center gap-3.5 rounded-2xl border border-[#dfb977]/45 px-4 py-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#edd29f]/80 active:scale-[0.98]"
         >
           {/* Warm golden halo behind icon */}
           <div
             ref={glowRef}
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-2 -z-10 rounded-3xl opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+            className="pointer-events-none absolute -inset-2 -z-10 rounded-3xl opacity-65 transition-opacity duration-300 group-hover:opacity-100"
             style={{
               background:
-                'radial-gradient(circle at 28% 50%, rgba(237, 210, 159, 0.36) 0%, rgba(178, 26, 53, 0.22) 52%, transparent 76%)',
+                'radial-gradient(circle at 26% 50%, rgba(237, 210, 159, 0.34) 0%, rgba(178, 26, 53, 0.2) 52%, transparent 76%)',
             }}
           />
 
@@ -261,14 +261,14 @@ export function GlowingGiftBox({ onOpen, variant = 'section' }: GlowingGiftBoxPr
             transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
             className="shrink-0"
           >
-            {renderLuxuryBoxSvg('h-12 w-12 sm:h-14 sm:w-14')}
+            {renderLuxuryBoxSvg('h-12 w-12')}
           </motion.div>
 
           <div className="pr-1">
-            <p className="font-script text-[1.15rem] leading-none text-[#edd29f] sm:text-[1.3rem]">
+            <p className="font-script text-[1.25rem] leading-none text-[#edd29f]">
               For My Favourite Cutie
             </p>
-            <p className="mt-1 font-display text-[0.86rem] italic leading-tight text-[#fbf4ec] sm:text-[0.94rem]">
+            <p className="mt-1 font-display text-[0.9rem] italic leading-tight text-[#fbf4ec]">
               A little surprise for you, cutie
             </p>
           </div>
@@ -281,59 +281,68 @@ export function GlowingGiftBox({ onOpen, variant = 'section' }: GlowingGiftBoxPr
     <section
       id="for-my-favourite-cutie"
       aria-labelledby="cutie-section-heading"
-      className="relative z-10 mx-auto flex w-full max-w-[920px] flex-col items-center px-5 pb-24 pt-12 text-center sm:px-8 sm:pb-28 sm:pt-16"
+      className="relative z-10 mx-auto flex w-full max-w-[920px] flex-col items-center px-5 pb-24 pt-10 text-center sm:px-6 sm:pb-28 sm:pt-14"
     >
-      {/* Subtle hairline antique-gold divider separating from existing flow */}
-      <div className="mb-12 flex w-full max-w-[360px] items-center gap-4">
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#dfb977]/40 to-transparent" />
-        <span className="font-script text-xl text-[#edd29f]/85">✦</span>
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#dfb977]/40 to-transparent" />
+      {/* Generous vertical breathing space + refined antique-gold hairline divider */}
+      <div className="mb-14 mt-4 flex w-full max-w-[340px] items-center gap-4 sm:mb-16">
+        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#dfb977]/50 to-transparent" />
+        <span aria-hidden="true" className="font-display text-sm text-[#edd29f]/85 select-none">
+          ✦
+        </span>
+        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#dfb977]/50 to-transparent" />
       </div>
 
-      <p className="font-display text-xs italic tracking-[0.22em] text-[#f3b8c5]/80">
-        A Quiet Keepsake From Satish
-      </p>
-      <h2
-        id="cutie-section-heading"
-        className="text-balance mt-2.5 font-script text-[2.85rem] leading-[1.08] text-[#edd29f] sm:text-[3.75rem]"
-      >
-        For My Favourite Cutie
-      </h2>
+      {/* Cohesive Luxury Burgundy Glass Keepsake Card */}
+      <div className="luxury-burgundy-glass relative flex w-full max-w-[640px] flex-col items-center rounded-[22px] border border-[#dfb977]/36 px-6 py-9 sm:px-10 sm:py-11">
+        {/* Matching delicate gold-foil corner accents */}
+        <span aria-hidden="true" className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 border-l border-t border-[#dfb977]/48" />
+        <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-3.5 h-4 w-4 border-r border-t border-[#dfb977]/48" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3.5 left-3.5 h-4 w-4 border-b border-l border-[#dfb977]/48" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3.5 right-3.5 h-4 w-4 border-b border-r border-[#dfb977]/48" />
 
-      {/* Centerpiece Glowing Gift Box Button */}
-      <button
-        type="button"
-        onClick={handleClick}
-        disabled={isUnwrapping}
-        className="group relative mt-10 flex cursor-pointer flex-col items-center focus-visible:outline-none"
-      >
-        {/* Warm layered antique-gold & rose aura */}
-        <div
-          ref={glowRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-75 transition-transform duration-500 group-hover:scale-110"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(237, 210, 159, 0.42) 0%, rgba(178, 26, 53, 0.22) 48%, transparent 74%)',
-          }}
-        />
-
-        <motion.div
-          ref={boxRef}
-          animate={{ y: [0, -7, 0] }}
-          transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative transition-transform duration-300 group-hover:scale-105"
+        <h2
+          id="cutie-section-heading"
+          className="text-balance font-script text-[2.6rem] leading-[1.1] text-[#edd29f] sm:text-[3.5rem]"
         >
-          {renderLuxuryBoxSvg('h-36 w-36 sm:h-44 sm:w-44')}
-        </motion.div>
+          For My Favourite Cutie
+        </h2>
 
-        <span className="mt-5 font-display text-[1.45rem] italic leading-snug text-[#fbf4ec] transition-colors duration-200 group-hover:text-[#edd29f] sm:text-[1.75rem]">
-          A little surprise for you, cutie
-        </span>
-        <span className="mt-2 font-sans-ui text-xs tracking-[0.06em] text-[#f3b8c5]/78 underline decoration-[#dfb977]/45 underline-offset-4 transition-colors group-hover:text-[#fbf4ec]">
-          {isUnwrapping ? 'Unwrapping your surprise...' : 'Tap the glowing gift box to open'}
-        </span>
-      </button>
+        {/* Centerpiece Glowing Gift Box Button — single clean subtitle, zero duplicate text */}
+        <button
+          type="button"
+          onClick={handleClick}
+          disabled={isUnwrapping}
+          className="group relative mt-7 flex cursor-pointer flex-col items-center focus-visible:outline-none sm:mt-8"
+        >
+          {/* Warm layered antique-gold & rose aura */}
+          <div
+            ref={glowRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-[42%] -z-10 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-75 transition-transform duration-500 group-hover:scale-110 sm:h-52 sm:w-52"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(237, 210, 159, 0.38) 0%, rgba(178, 26, 53, 0.2) 50%, transparent 74%)',
+            }}
+          />
+
+          <motion.div
+            ref={boxRef}
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="relative transition-transform duration-300 group-hover:scale-105"
+          >
+            {renderLuxuryBoxSvg('h-32 w-32 sm:h-40 sm:w-40')}
+          </motion.div>
+
+          <span className="mt-5 font-display text-[1.35rem] italic leading-snug text-[#fbf4ec] transition-colors duration-200 group-hover:text-[#edd29f] sm:text-[1.6rem]">
+            A little surprise for you, cutie
+          </span>
+
+          <span className="mt-4 inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#dfb977]/48 bg-[#2a111a]/90 px-6 py-2 font-sans-ui text-xs font-medium tracking-[0.04em] text-[#edd29f] transition-all duration-200 group-hover:border-[#edd29f]/80 group-hover:bg-[#3a1724] whitespace-nowrap shrink-0">
+            {isUnwrapping ? 'Unwrapping...' : 'Open Gift Box'}
+          </span>
+        </button>
+      </div>
     </section>
   );
 }
