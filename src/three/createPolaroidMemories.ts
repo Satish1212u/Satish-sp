@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 export interface PolaroidMemoriesSystem {
   group: THREE.Group;
-  update: (elapsed: number, glowBoost: number, isMobile: boolean) => void;
+  update: (elapsed: number, glowBoost: number, isMobile: boolean, opacity?: number) => void;
   dispose: () => void;
 }
 
@@ -21,77 +21,79 @@ interface MemorySpec {
 }
 
 const MEMORIES: MemorySpec[] = [
+  // Outer Left Arc (Top, Mid, Bottom) — neatly spaced outside the envelope
   {
     caption: 'My prettiest Cutiee ❤️',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_11.57.13_PM_0fb2e5d7.jpeg',
     focusY: 0.28,
-    basePos: [-4.15, 1.45, -1.75],
-    mobilePos: [-1.85, 2.55, -2.6],
-    baseRot: [0.03, 0.16, -0.07],
+    basePos: [-3.95, 2.28, -2.05],
+    mobilePos: [-1.42, 3.18, -2.5],
+    baseRot: [0.04, 0.14, -0.05],
     phase: 0.2,
-    floatAmp: 0.18,
-    floatSpeed: 0.58,
-    scale: 1.04,
-  },
-  {
-    caption: 'So adorable, Cutiee ✨',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_11.57.12_PM_421b946a.jpeg',
-    focusY: 0.24,
-    basePos: [4.25, 1.52, -1.85],
-    mobilePos: [1.88, 2.62, -2.65],
-    baseRot: [0.03, -0.17, 0.07],
-    phase: 1.4,
-    floatAmp: 0.2,
-    floatSpeed: 0.54,
-    scale: 1.04,
+    floatAmp: 0.1,
+    floatSpeed: 0.52,
+    scale: 0.86,
   },
   {
     caption: 'That cute smile 😊',
     imageUrl: '/assets/aistudio/image_de6d6816.png',
     focusY: 0.25,
-    basePos: [-4.65, -0.88, -2.25],
-    mobilePos: [-2.1, 0.55, -3.25],
-    baseRot: [-0.03, 0.2, 0.06],
-    phase: 2.6,
-    floatAmp: 0.17,
-    floatSpeed: 0.52,
-    scale: 0.98,
-  },
-  {
-    caption: 'My favorite face 💖',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_11.57.12_PM__1__b6d04b0d.jpeg',
-    focusY: 0.26,
-    basePos: [4.65, -0.82, -2.2],
-    mobilePos: [2.1, 0.5, -3.25],
-    baseRot: [-0.03, -0.2, -0.06],
-    phase: 3.8,
-    floatAmp: 0.18,
-    floatSpeed: 0.56,
-    scale: 1.0,
+    basePos: [-4.75, 0.28, -1.95],
+    mobilePos: [0.0, 3.26, -2.65],
+    baseRot: [0.0, 0.16, 0.035],
+    phase: 1.5,
+    floatAmp: 0.09,
+    floatSpeed: 0.48,
+    scale: 0.88,
   },
   {
     caption: 'Like a dream ✨',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_11.57.14_PM_7713b3e1.jpeg',
     focusY: 0.17,
-    basePos: [-3.05, 2.55, -3.15],
-    mobilePos: [-1.25, 3.6, -3.7],
-    baseRot: [0.05, 0.12, -0.05],
-    phase: 4.8,
-    floatAmp: 0.2,
+    basePos: [-3.95, -1.72, -2.05],
+    mobilePos: [1.42, 3.18, -2.5],
+    baseRot: [-0.04, 0.14, -0.035],
+    phase: 2.8,
+    floatAmp: 0.1,
+    floatSpeed: 0.5,
+    scale: 0.86,
+  },
+  // Outer Right Arc (Top, Mid, Bottom) — neatly spaced outside the envelope
+  {
+    caption: 'So adorable, Cutiee ✨',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_11.57.12_PM_421b946a.jpeg',
+    focusY: 0.24,
+    basePos: [3.95, 2.28, -2.05],
+    mobilePos: [-1.42, -2.52, -2.5],
+    baseRot: [0.04, -0.14, 0.05],
+    phase: 3.9,
+    floatAmp: 0.1,
+    floatSpeed: 0.5,
+    scale: 0.86,
+  },
+  {
+    caption: 'My favorite face 💖',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_11.57.12_PM__1__b6d04b0d.jpeg',
+    focusY: 0.26,
+    basePos: [4.75, 0.28, -1.95],
+    mobilePos: [0.0, -2.62, -2.65],
+    baseRot: [0.0, -0.16, -0.035],
+    phase: 5.0,
+    floatAmp: 0.09,
     floatSpeed: 0.48,
-    scale: 0.94,
+    scale: 0.88,
   },
   {
     caption: 'Saba & Satish ❤️',
     imageUrl: '/assets/aistudio/image_d408346f.png',
     focusY: 0.06,
-    basePos: [3.1, 2.58, -3.1],
-    mobilePos: [1.3, 3.65, -3.7],
-    baseRot: [0.05, -0.12, 0.05],
-    phase: 5.7,
-    floatAmp: 0.2,
-    floatSpeed: 0.5,
-    scale: 0.94,
+    basePos: [3.95, -1.72, -2.05],
+    mobilePos: [1.42, -2.52, -2.5],
+    baseRot: [-0.04, -0.14, 0.035],
+    phase: 6.1,
+    floatAmp: 0.1,
+    floatSpeed: 0.52,
+    scale: 0.86,
   },
 ];
 
@@ -262,6 +264,7 @@ export function createPolaroidMemoriesSystem(
   interface FrameInstance {
     pivot: THREE.Group;
     cardFrontMat: THREE.MeshStandardMaterial;
+    photoMat: THREE.MeshBasicMaterial;
     spec: MemorySpec;
   }
 
@@ -328,33 +331,55 @@ export function createPolaroidMemoriesSystem(
     pivot.scale.setScalar(spec.scale);
     group.add(pivot);
 
-    frames.push({ pivot, cardFrontMat, spec });
+    frames.push({ pivot, cardFrontMat, photoMat, spec });
   }
 
-  const update = (elapsed: number, glowBoost: number, isMobile: boolean) => {
+  const update = (elapsed: number, glowBoost: number, isMobile: boolean, opacity = 1) => {
+    const clampedOpacity = THREE.MathUtils.clamp(opacity, 0, 1);
+    group.visible = clampedOpacity > 0.005;
+    if (!group.visible) return;
+
+    const fading = clampedOpacity < 0.999;
+    cardBackMat.transparent = fading;
+    cardBackMat.opacity = clampedOpacity;
+    cardBackMat.depthWrite = !fading;
+
+    goldMountMat.transparent = fading;
+    goldMountMat.opacity = clampedOpacity;
+    goldMountMat.depthWrite = !fading;
+
+    const driftBackZ = (1 - clampedOpacity) * -0.85;
+    const scaleFade = 0.92 + clampedOpacity * 0.08;
+
     for (let i = 0; i < frames.length; i++) {
-      const { pivot, cardFrontMat, spec } = frames[i];
+      const { pivot, cardFrontMat, photoMat, spec } = frames[i];
       const anchor = isMobile ? spec.mobilePos : spec.basePos;
       const t = elapsed * spec.floatSpeed + spec.phase;
 
-      // Gentle buoyant 3D drift & romantic sway (kept close to front-facing so photos stay crisp)
+      // Gentle buoyant 3D drift & romantic sway (kept subtle so frames maintain clean spacing)
       pivot.position.set(
-        anchor[0] + Math.sin(t * 0.72) * 0.14,
+        anchor[0] + Math.sin(t * 0.72) * 0.06,
         anchor[1] + Math.sin(t) * spec.floatAmp,
-        anchor[2] + Math.cos(t * 0.58) * 0.12,
+        anchor[2] + Math.cos(t * 0.58) * 0.08 + driftBackZ,
       );
       pivot.rotation.set(
-        spec.baseRot[0] + Math.sin(t * 0.85) * 0.04,
-        spec.baseRot[1] + Math.cos(t * 0.62) * 0.07,
-        spec.baseRot[2] + Math.sin(t * 0.54) * 0.035,
+        spec.baseRot[0] + Math.sin(t * 0.85) * 0.03,
+        spec.baseRot[1] + Math.cos(t * 0.62) * 0.05,
+        spec.baseRot[2] + Math.sin(t * 0.54) * 0.025,
       );
 
-      const mobileScale = isMobile ? spec.scale * 0.7 : spec.scale;
+      const mobileScale = (isMobile ? spec.scale * 0.72 : spec.scale) * scaleFade;
       pivot.scale.setScalar(mobileScale);
 
-      // Warm subtle candlelight glow on the ivory Polaroid border only (never tinting the photo!)
+      cardFrontMat.transparent = fading;
+      cardFrontMat.opacity = clampedOpacity;
+      cardFrontMat.depthWrite = !fading;
       cardFrontMat.emissiveIntensity =
-        0.42 + glowBoost * 0.16 + Math.sin(elapsed * 1.4 + spec.phase) * 0.03;
+        (0.42 + glowBoost * 0.16 + Math.sin(elapsed * 1.4 + spec.phase) * 0.03) * clampedOpacity;
+
+      photoMat.transparent = fading;
+      photoMat.opacity = clampedOpacity;
+      photoMat.depthWrite = !fading;
     }
   };
 

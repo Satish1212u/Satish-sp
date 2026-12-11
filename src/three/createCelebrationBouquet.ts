@@ -473,11 +473,11 @@ export function createCelebrationBouquet({
     group.add(pivot);
   }
 
-  // 3. Three Lush 3D Velvet Red Roses (Heart of the Bouquet)
+  // 3. Three Lush 3D Velvet Red Roses (Heart of the Bouquet — refined 40% smaller botanical scale)
   const redRosePlacements = [
-    { pos: [0.0, 0.96, 0.12], rot: [0.22, 0.2, 0.0], scale: 0.72 },
-    { pos: [-0.66, 0.76, 0.48], rot: [0.55, -0.45, 0.32], scale: 0.64 },
-    { pos: [0.64, 0.74, 0.44], rot: [0.52, 0.52, -0.3], scale: 0.64 },
+    { pos: [0.0, 0.94, 0.14], rot: [0.22, 0.2, 0.0], scale: 0.43 },
+    { pos: [-0.56, 0.78, 0.46], rot: [0.55, -0.45, 0.32], scale: 0.38 },
+    { pos: [0.55, 0.76, 0.42], rot: [0.52, 0.52, -0.3], scale: 0.38 },
   ];
   for (const cfg of redRosePlacements) {
     const rose = createProceduralRose({
@@ -494,11 +494,11 @@ export function createCelebrationBouquet({
     roses.push(rose);
   }
 
-  // 4. Three Lush 3D Soft Blush Pink Roses
+  // 4. Three Lush 3D Soft Blush Pink Roses (refined 40% smaller botanical scale)
   const pinkRosePlacements = [
-    { pos: [-0.52, 0.92, -0.26], rot: [0.26, -0.7, 0.38], scale: 0.66 },
-    { pos: [0.54, 0.9, -0.24], rot: [0.24, 0.72, -0.36], scale: 0.66 },
-    { pos: [0.04, 0.66, 0.76], rot: [0.76, 0.1, -0.05], scale: 0.62 },
+    { pos: [-0.46, 0.9, -0.22], rot: [0.26, -0.7, 0.38], scale: 0.4 },
+    { pos: [0.48, 0.88, -0.2], rot: [0.24, 0.72, -0.36], scale: 0.4 },
+    { pos: [0.03, 0.68, 0.68], rot: [0.72, 0.1, -0.05], scale: 0.37 },
   ];
   for (const cfg of pinkRosePlacements) {
     const rose = createProceduralRose({

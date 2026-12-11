@@ -7,6 +7,7 @@ import { createProceduralRose } from './createRose';
 import { createHeroHeartBouquet, createInfinitySculpture } from './createHeartAndInfinity';
 import { createCelebrationBouquet } from './createCelebrationBouquet';
 import { createPolaroidMemoriesSystem } from './createPolaroidMemories';
+import { createSanctuaryGardenSystem } from './createButterflies';
 import {
   createFallingPetalsSystem,
   createFloatingHeartsSystem,
@@ -22,8 +23,12 @@ export type ProposalStage =
   | 'celebration_yes'
   | 'friendship';
 
+export type SanctuaryPhase = 'closed' | 'opening' | 'showcase' | 'ending';
+
 interface RomanticSceneCanvasProps {
   stage: ProposalStage;
+  sanctuaryPhase?: SanctuaryPhase;
+  showPolaroids?: boolean;
   onFireworkPop?: () => void;
   fireworkTrigger?: number;
   fireworkCoords?: { x: number; y: number; seq: number } | null;
@@ -48,12 +53,16 @@ function detectSoftwareGl(): boolean {
 
 export function RomanticSceneCanvas({
   stage,
+  sanctuaryPhase = 'closed',
+  showPolaroids = true,
   onFireworkPop,
   fireworkTrigger = 0,
   fireworkCoords = null,
 }: RomanticSceneCanvasProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<ProposalStage>(stage);
+  const sanctuaryPhaseRef = useRef<SanctuaryPhase>(sanctuaryPhase);
+  const polaroidFadeRef = useRef({ opacity: showPolaroids ? 1 : 0 });
   const onFireworkPopRef = useRef(onFireworkPop);
   const launchBurstFnRef = useRef<((x?: number, y?: number, z?: number) => void) | null>(null);
   const triggerPetalBurstRef = useRef<(() => void) | null>(null);
@@ -77,6 +86,8 @@ export function RomanticSceneCanvas({
     infinityY: 1.85,
     bouquetVis: 0,
     bouquetY: -2.2,
+    sanctuaryVis: 0,
+    sanctuaryEnding: 0,
     petalIntensity: 0.34,
     heartFloatIntensity: 0.35,
     keyIntensity: 2.3,
@@ -87,13 +98,89 @@ export function RomanticSceneCanvas({
     onFireworkPopRef.current = onFireworkPop;
   }, [onFireworkPop]);
 
-  // Choreograph smooth GSAP transitions whenever stage changes
+  // Independent smooth GSAP fade for the 6 floating Polaroid frames
+  useEffect(() => {
+    const fade = polaroidFadeRef.current;
+    gsap.killTweensOf(fade);
+    gsap.to(fade, {
+      opacity: showPolaroids ? 1 : 0,
+      duration: showPolaroids ? 0.85 : 0.95,
+      ease: showPolaroids ? 'power2.out' : 'power2.inOut',
+    });
+  }, [showPolaroids]);
+
+  // Choreograph smooth GSAP transitions whenever stage or sanctuaryPhase changes
   useEffect(() => {
     stageRef.current = stage;
+    sanctuaryPhaseRef.current = sanctuaryPhase;
     const c = choreoRef.current;
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
     gsap.killTweensOf(c);
+
+    // Cinematic Sanctuary Mode ("For My Favourite Cutie")
+    if (sanctuaryPhase !== 'closed') {
+      if (sanctuaryPhase === 'opening') {
+        gsap.to(c, {
+          camX: 0,
+          camY: 0.55,
+          camZ: isMobile ? 7.8 : 6.5,
+          lookY: 0.12,
+          roseScale: 0.001,
+          heartScale: 0.001,
+          infinityVis: 0,
+          bouquetVis: 0,
+          sanctuaryVis: 0.85,
+          sanctuaryEnding: 0,
+          petalIntensity: 0.42,
+          heartFloatIntensity: 0.32,
+          keyIntensity: 2.45,
+          rimIntensity: 2.35,
+          duration: 1.4,
+          ease: 'power3.inOut',
+        });
+      } else if (sanctuaryPhase === 'showcase') {
+        gsap.to(c, {
+          camX: 0,
+          camY: 0.28,
+          camZ: isMobile ? 7.2 : 6.0,
+          lookY: 0.06,
+          roseScale: 0.001,
+          heartScale: 0.001,
+          infinityVis: 0,
+          bouquetVis: 0,
+          sanctuaryVis: 1,
+          sanctuaryEnding: 0,
+          petalIntensity: 0.52,
+          heartFloatIntensity: 0.44,
+          keyIntensity: 2.65,
+          rimIntensity: 2.55,
+          duration: 1.9,
+          ease: 'power3.out',
+        });
+      } else if (sanctuaryPhase === 'ending') {
+        triggerPetalBurstRef.current?.();
+        gsap.to(c, {
+          camX: 0,
+          camY: 0.48,
+          camZ: isMobile ? 8.2 : 6.8,
+          lookY: 0.2,
+          roseScale: 0.001,
+          heartScale: 0.001,
+          infinityVis: 0,
+          bouquetVis: 0,
+          sanctuaryVis: 1,
+          sanctuaryEnding: 1,
+          petalIntensity: 0.96,
+          heartFloatIntensity: 0.96,
+          keyIntensity: 2.95,
+          rimIntensity: 2.8,
+          duration: 2.2,
+          ease: 'power2.out',
+        });
+      }
+      return;
+    }
 
     if (stage === 'envelope') {
       gsap.to(c, {
@@ -111,6 +198,8 @@ export function RomanticSceneCanvas({
         infinityVis: 0,
         bouquetVis: 0,
         bouquetY: -2.4,
+        sanctuaryVis: 0,
+        sanctuaryEnding: 0,
         petalIntensity: 0.32,
         heartFloatIntensity: 0.35,
         keyIntensity: 2.1,
@@ -134,6 +223,8 @@ export function RomanticSceneCanvas({
         infinityVis: 0,
         bouquetVis: 0,
         bouquetY: -2.4,
+        sanctuaryVis: 0,
+        sanctuaryEnding: 0,
         petalIntensity: 0.45,
         heartFloatIntensity: 0.45,
         keyIntensity: 2.55,
@@ -155,6 +246,8 @@ export function RomanticSceneCanvas({
         infinityVis: 0,
         bouquetVis: 0,
         bouquetY: -2.4,
+        sanctuaryVis: 0,
+        sanctuaryEnding: 0,
         petalIntensity: 0.56,
         heartFloatIntensity: 0.68,
         keyIntensity: 2.75,
@@ -175,6 +268,8 @@ export function RomanticSceneCanvas({
         infinityVis: 0,
         bouquetVis: 0,
         bouquetY: -2.4,
+        sanctuaryVis: 0,
+        sanctuaryEnding: 0,
         petalIntensity: 0.42,
         heartFloatIntensity: 0.45,
         keyIntensity: 2.15,
@@ -202,6 +297,8 @@ export function RomanticSceneCanvas({
         infinityY: isMobile ? 2.75 : 2.55,
         bouquetVis: isMobile ? 0.88 : 1.04,
         bouquetY: isMobile ? 0.68 : 0.46,
+        sanctuaryVis: 0,
+        sanctuaryEnding: 0,
         petalIntensity: 1.0,
         heartFloatIntensity: 1.0,
         keyIntensity: 3.15,
@@ -225,6 +322,8 @@ export function RomanticSceneCanvas({
         infinityVis: 0,
         bouquetVis: 0,
         bouquetY: -2.4,
+        sanctuaryVis: 0,
+        sanctuaryEnding: 0,
         petalIntensity: 0.36,
         heartFloatIntensity: 0.28,
         keyIntensity: 2.0,
@@ -233,7 +332,7 @@ export function RomanticSceneCanvas({
         ease: 'power2.out',
       });
     }
-  }, [stage]);
+  }, [stage, sanctuaryPhase]);
 
   // Allow button click to launch extra heart fireworks during celebration
   useEffect(() => {
@@ -330,7 +429,7 @@ export function RomanticSceneCanvas({
     // Procedural Textures
     const textures = createProceduralTextures(renderer.capabilities.getMaxAnisotropy());
 
-    // 1. Hero Blooming 3D Red Rose paired harmoniously with a 3D Soft Blush Pink Rose
+    // 1. Hero Blooming 3D Red Rose paired harmoniously with a 3D Soft Blush Pink Rose (40% reduced botanical scale)
     const heroRosePair = new THREE.Group();
     const heroRedRose = createProceduralRose({
       petalMap: textures.petalMap,
@@ -338,9 +437,9 @@ export function RomanticSceneCanvas({
       tintHex: 0xffffff,
       sheenColorHex: 0xff8fa3,
       withStem: true,
-      scale: 0.96,
+      scale: 0.58,
     });
-    heroRedRose.group.position.set(-0.24, 0.08, 0.14);
+    heroRedRose.group.position.set(-0.16, 0.05, 0.08);
     heroRedRose.group.rotation.set(0.08, 0.25, 0.12);
     heroRosePair.add(heroRedRose.group);
 
@@ -350,9 +449,9 @@ export function RomanticSceneCanvas({
       tintHex: 0xffffff,
       sheenColorHex: 0xffe4ef,
       withStem: true,
-      scale: 0.84,
+      scale: 0.5,
     });
-    heroPinkRose.group.position.set(0.56, -0.14, -0.16);
+    heroPinkRose.group.position.set(0.36, -0.09, -0.1);
     heroPinkRose.group.rotation.set(0.14, -0.45, -0.26);
     heroRosePair.add(heroPinkRose.group);
 
@@ -409,6 +508,16 @@ export function RomanticSceneCanvas({
       renderer.capabilities.getMaxAnisotropy(),
     );
     scene.add(polaroidMemories.group);
+
+    // 6C. Enchanted 3D Romantic Sanctuary (16 Glowing Butterflies, Perimeter Realistic Roses, Magical Fireflies)
+    const sanctuaryGarden = createSanctuaryGardenSystem({
+      redPetalMap: textures.petalMap,
+      pinkPetalMap: textures.pinkPetalMap,
+      leafMap: textures.leafMap,
+      sparkleMap: textures.sparkleMap,
+      maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
+    });
+    scene.add(sanctuaryGarden.group);
 
     // 7. Ambient Golden Atmospheric Stardust Field
     const dustCount = 160;
@@ -503,13 +612,17 @@ export function RomanticSceneCanvas({
       const elapsed = clock.getElapsedTime();
       const c = choreoRef.current;
 
-      // Subtle camera parallax + breathing
-      const targetCamX = c.camX + pointer.x * 0.42;
-      const targetCamY = c.camY + pointer.y * 0.24 + Math.sin(elapsed * 0.45) * 0.08;
-      camera.position.x = THREE.MathUtils.damp(camera.position.x, targetCamX, 3.2, delta);
-      camera.position.y = THREE.MathUtils.damp(camera.position.y, targetCamY, 3.2, delta);
-      camera.position.z = THREE.MathUtils.damp(camera.position.z, c.camZ, 3.2, delta);
-      _lookAt.set(pointer.x * 0.12, c.lookY, 0);
+      // Subtle camera parallax + cinematic breathing & sanctuary drift
+      const inSanctuary = c.sanctuaryVis > 0.05;
+      const sanctuaryOrbitX = inSanctuary ? Math.sin(elapsed * 0.26) * 0.45 * c.sanctuaryVis : 0;
+      const parallaxX = inSanctuary ? 0.62 : 0.42;
+      const parallaxY = inSanctuary ? 0.34 : 0.24;
+      const targetCamX = c.camX + sanctuaryOrbitX + pointer.x * parallaxX;
+      const targetCamY = c.camY + pointer.y * parallaxY + Math.sin(elapsed * 0.45) * 0.08;
+      camera.position.x = THREE.MathUtils.damp(camera.position.x, targetCamX, 3.0, delta);
+      camera.position.y = THREE.MathUtils.damp(camera.position.y, targetCamY, 3.0, delta);
+      camera.position.z = THREE.MathUtils.damp(camera.position.z, c.camZ, 3.0, delta);
+      _lookAt.set(pointer.x * 0.16, c.lookY, 0);
       camera.lookAt(_lookAt);
 
       // Warm candlelight gentle flicker
@@ -556,15 +669,32 @@ export function RomanticSceneCanvas({
       }
       celebrationBouquet.update(elapsed, c.bouquetVis);
 
-      // Update Petals, Floating Hearts, Polaroid Memories, Dust & Heart Fireworks
+      // Update Petals, Floating Hearts, Polaroid Memories (closed-envelope landing only), Sanctuary Garden, Dust & Heart Fireworks
+      const viewportMobile = (container.clientWidth || window.innerWidth) < 768;
       petals.update(delta, elapsed, c.petalIntensity);
       floatingHearts.update(delta, elapsed, c.heartFloatIntensity);
+
+      const polaroidOpacity = polaroidFadeRef.current.opacity;
       polaroidMemories.update(
         elapsed,
-        stageRef.current === 'celebration_yes' ? 1.0 : 0.35,
-        (container.clientWidth || window.innerWidth) < 768,
+        0.35,
+        viewportMobile,
+        polaroidOpacity,
       );
-      fireworks.update(delta, elapsed, stageRef.current === 'celebration_yes');
+
+      sanctuaryGarden.update(
+        delta,
+        elapsed,
+        c.sanctuaryVis,
+        c.sanctuaryEnding,
+        viewportMobile,
+      );
+
+      fireworks.update(
+        delta,
+        elapsed,
+        stageRef.current === 'celebration_yes' && sanctuaryPhaseRef.current === 'closed',
+      );
       dustPoints.rotation.y = elapsed * 0.028;
 
       if (!contextLost) {
@@ -595,6 +725,7 @@ export function RomanticSceneCanvas({
       infinitySculpture.dispose();
       celebrationBouquet.dispose();
       polaroidMemories.dispose();
+      sanctuaryGarden.dispose();
       petals.dispose();
       floatingHearts.dispose();
       fireworks.dispose();

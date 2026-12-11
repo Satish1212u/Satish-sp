@@ -117,14 +117,14 @@ export function createHeroHeartBouquet(
   for (let i = 0; i < roseCount; i++) {
     const isPink = i % 2 === 1;
     const angle = (i / roseCount) * Math.PI * 2 + Math.PI / 6;
-    const radius = 1.98;
+    const radius = 1.84;
     const rose = createProceduralRose({
       petalMap: isPink ? pinkPetalMap : redPetalMap,
       leafMap,
       tintHex: 0xffffff,
       sheenColorHex: isPink ? 0xffe4ef : 0xff8fa3,
       withStem: false,
-      scale: 0.64,
+      scale: 0.38,
     });
     rose.group.position.set(
       Math.cos(angle) * radius,

@@ -231,6 +231,22 @@ class RomanticAudioEngine {
     const freq = baseNotes[Math.floor(Math.random() * baseNotes.length)];
     this.playFeltPianoNote(freq, now, 0.9, 0.032);
   }
+
+  public playGiftOpenChime() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    if (!this.muted) {
+      const now = ctx.currentTime;
+      // Soft ascending warm Dmaj9 shimmer chime
+      const notes = [293.66, 369.99, 440.0, 554.37, 659.25, 739.99, 880.0];
+      notes.forEach((f, idx) => {
+        this.playFeltPianoNote(f, now + idx * 0.09, 2.4, 0.11);
+      });
+    }
+    if (!this.isMusicPlaying && !this.muted) {
+      this.startMusic('intimate');
+    }
+  }
 }
 
 export const romanticAudio = new RomanticAudioEngine();
